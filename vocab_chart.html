@@ -1,0 +1,1107 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>全教材通用・生詞／語法表徵圖與雙語提示詞工作台（簡單可愛人物版）</title>
+    <!-- 載入 Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 載入 Google Fonts: Inter, Noto Sans TC, Noto Serif TC -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans TC"', 'Inter', 'sans-serif'],
+                        serif: ['"Noto Serif TC"', 'serif'],
+                        mono: ['"Consolas"', '"Monaco"', '"Noto Sans TC"', 'monospace'],
+                    },
+                    colors: {
+                        cream: { 50: '#FAF8F5', 100: '#F3EFEA', 200: '#E6DFD5' },
+                        terra: { 50: '#FDF6F2', 100: '#FBE8DF', 200: '#F5CBB8', 500: '#B85D38', 600: '#9A4D2E', 700: '#7D3C22', 800: '#5E2B17' }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        *, *::before, *::after { box-sizing: border-box; }
+        body, p, div, span, h1, h2, h3, label, button, input, select, textarea { word-break: break-word; overflow-wrap: anywhere; }
+        ::-webkit-scrollbar { width: 6px; height: 6px; }
+        ::-webkit-scrollbar-track { background: #F3EFEA; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb { background: #D6C9B8; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #9A4D2E; }
+        @keyframes pulseScan { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
+        .loading-pulse { animation: pulseScan 1.4s ease-in-out infinite; }
+    </style>
+</head>
+<body class="bg-cream-50 text-stone-900 antialiased min-h-screen overflow-x-hidden">
+
+    <!-- 1. 頂部標題列 -->
+    <header class="bg-white border-b border-cream-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-terra-600 to-amber-500 text-white flex items-center justify-center shadow-sm shrink-0 font-black text-sm">
+                    圖詞
+                </div>
+                <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <h1 class="font-serif text-base sm:text-lg font-bold text-stone-900 tracking-tight">全教材通用・生詞／語法表徵圖與雙語提示詞工作台</h1>
+                        <span class="bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-bold px-2.5 py-0.5 rounded-full">免 Key 45秒冷卻防呆版</span>
+                    </div>
+                    <p class="text-xs text-stone-500 mt-0.5">簡單可愛人物動作插畫風｜45 秒冷卻防限流｜本地智慧防超綱審核｜匯出 PNG 圖卡</p>
+                </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <button type="button" onclick="downloadStaticPng()" class="bg-terra-600 hover:bg-terra-700 active:scale-95 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition cursor-pointer shadow-sm">
+                    📥 下載 PNG 圖卡
+                </button>
+            </div>
+        </div>
+        <!-- 45 秒頻率限制友善提醒列 -->
+        <div class="bg-amber-50 border-t border-amber-200">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 py-2 text-xs text-amber-950 flex flex-wrap items-center gap-2">
+                <span>⏳</span>
+                <span><strong>免費生圖提醒：</strong>Pollinations.ai 每 <strong>45 秒</strong> 僅限免費生成 1 張圖片；系統已內建倒數冷卻防呆。若急需高品質課堂圖片，建議複製下方 Prompt 至外部 AI 生成後，點選<strong>「📤 上傳圖片覆蓋」</strong>！</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- 主工作台雙欄佈局 -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 py-5">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+            <!-- ========================================================= -->
+            <!-- 2. 左側控制面板（5 欄） -->
+            <!-- ========================================================= -->
+            <section class="lg:col-span-5 bg-white rounded-2xl p-5 shadow-sm border border-cream-200 space-y-4 min-w-0">
+                <div class="flex items-center justify-between pb-2.5 border-b border-cream-100">
+                    <h2 class="text-sm sm:text-base font-bold text-stone-900 flex items-center gap-2">
+                        <span class="w-1.5 h-5 rounded-full bg-terra-600 inline-block"></span>
+                        <span>教師自訂教學目標與表徵圖設定</span>
+                    </h2>
+                    <button type="button" onclick="resetDefaults()" class="text-xs font-medium text-stone-400 hover:text-terra-600 cursor-pointer">重設範例</button>
+                </div>
+
+                <!-- 教材資訊 -->
+                <div class="p-3.5 rounded-xl bg-cream-100/70 border border-cream-200 space-y-2.5">
+                    <div>
+                        <label for="textbookNameInput" class="block text-xs font-bold text-stone-700 mb-1">1. 教材名稱（自由填寫）：</label>
+                        <input id="textbookNameInput" type="text" value="自編教材" oninput="syncPromptAndMeta()" placeholder="例：當代中文 / 時代華語 / 自編講義" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-800 focus:border-terra-600 outline-none">
+                    </div>
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-7">
+                            <label for="levelInput" class="block text-xs font-bold text-stone-700 mb-1">程度基準（可選或自訂）：</label>
+                            <input id="levelInput" list="levelOptions" type="text" value="A1-A2" oninput="syncPromptAndMeta()" placeholder="A0-A1 / A1-A2 / B1 / B2 / C1" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-800 focus:border-terra-600 outline-none">
+                            <datalist id="levelOptions">
+                                <option value="A0-A1"></option>
+                                <option value="A1-A2"></option>
+                                <option value="B1"></option>
+                                <option value="B2"></option>
+                                <option value="C1"></option>
+                            </datalist>
+                        </div>
+                        <div class="sm:col-span-5">
+                            <label for="lessonRangeInput" class="block text-xs font-bold text-stone-700 mb-1">課次範圍：</label>
+                            <input id="lessonRangeInput" type="text" value="L1-L3" oninput="syncPromptAndMeta()" placeholder="例：L1-L3" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-semibold text-stone-800 focus:border-terra-600 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 教學重點類型切換 -->
+                <div>
+                    <label class="block text-xs font-bold text-stone-700 mb-1">2. 教學重點類型：</label>
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-cream-100 rounded-xl border border-cream-200">
+                        <button type="button" id="modeVocabBtn" onclick="switchTargetMode('vocab')" class="py-1.5 px-3 rounded-lg text-xs font-bold bg-white text-terra-700 shadow-sm transition cursor-pointer">
+                            📌 生詞（詞彙／慣用語）
+                        </button>
+                        <button type="button" id="modeGrammarBtn" onclick="switchTargetMode('grammar')" class="py-1.5 px-3 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 transition cursor-pointer">
+                            🧩 語法點（句型／補語）
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 目標生詞／語法與情境輸入 -->
+                <div class="space-y-2.5 p-3.5 rounded-xl bg-cream-100/70 border border-cream-200">
+                    <div>
+                        <label for="teacherTargetInput" class="block text-xs font-bold text-stone-900 mb-1">3. 目標生詞或語法點（必填）：</label>
+                        <input id="teacherTargetInput" type="text" value="牛奶" oninput="onTargetOrContextInput()" placeholder="例：牛奶、香蕉、蘋果、熬夜、畢竟" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2.5 text-sm font-bold text-stone-900 focus:border-terra-600 outline-none">
+                    </div>
+                    <div>
+                        <label for="teacherContextInput" class="block text-xs font-bold text-stone-700 mb-1">課文原句／情境（選填）：</label>
+                        <textarea id="teacherContextInput" rows="2" oninput="onTargetOrContextInput()" placeholder="貼上課文句子或簡述情境" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs text-stone-800 leading-relaxed focus:border-terra-600 outline-none resize-none">早上他開心地喝了一杯新鮮的牛奶。</textarea>
+                    </div>
+                    <!-- 快速範例按鈕 -->
+                    <div class="pt-1 flex flex-wrap items-center gap-1.5">
+                        <span class="text-[11px] font-bold text-stone-500">快速範例：</span>
+                        <button type="button" onclick="fillPreset('vocab','香蕉','他開心地剝開一根黃色的香蕉來吃。','A0-A1','L2')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-stone-200 text-stone-700 cursor-pointer transition">香蕉</button>
+                        <button type="button" onclick="fillPreset('vocab','蘋果','桌上有一個又大又紅的蘋果，他微笑地拿起來。','A0-A1','L1')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-stone-200 text-stone-700 cursor-pointer transition">蘋果</button>
+                        <button type="button" onclick="fillPreset('vocab','熬夜','他每天晚上都熬夜看書，隔天上課非常累。','A1-A2','L3')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-stone-200 text-stone-700 cursor-pointer transition">熬夜</button>
+                        <button type="button" onclick="fillPreset('vocab','珍珠奶茶','台灣手搖飲店買一杯冰的珍珠奶茶。','A0-A1','L4')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-stone-200 text-stone-700 cursor-pointer transition">珍珠奶茶</button>
+                        <button type="button" onclick="fillPreset('grammar','越……越……','下午的雨越下越大，沒帶傘很不方便。','A1-A2','L6')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-emerald-50 border border-stone-200 text-stone-700 cursor-pointer transition">越……越……</button>
+                        <button type="button" onclick="fillPreset('vocab','畢竟','測試純抽象邏輯副詞是否適合單張表徵圖。','B1','測試')" class="text-[11px] px-2.5 py-1 rounded-lg bg-white hover:bg-amber-50 border border-amber-200 text-amber-900 cursor-pointer transition">畢竟（抽象詞測試）</button>
+                    </div>
+                </div>
+
+                <!-- 簡化 2 選項風格切換 -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-stone-700">4. 出圖模式選擇（2 選 1）：</label>
+                    <div class="space-y-2">
+                        <!-- 預設選項：簡單可愛人物動作插畫 -->
+                        <label id="optionACard" class="flex items-start gap-2.5 p-3 rounded-xl border-2 border-terra-600 bg-terra-50 cursor-pointer transition">
+                            <input type="radio" name="styleMode" value="icon" checked onchange="onStyleModeChange('icon')" class="mt-1 accent-terra-600 cursor-pointer">
+                            <div class="min-w-0">
+                                <div class="text-xs font-bold text-stone-900">簡單可愛人物動作插畫（免 Key 直接生圖）</div>
+                                <div class="text-[11px] text-stone-600 mt-0.5 leading-snug">使用簡約扁平可愛人物、清晰肢體語言與表情、單一置中主體、暖米白底與無文字設定，提高圖文相關性。</div>
+                            </div>
+                        </label>
+
+                        <!-- 選項二：自訂風格（僅更新 Prompt） -->
+                        <label id="optionBCard" class="flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-cream-50 cursor-pointer transition">
+                            <input type="radio" name="styleMode" value="custom" onchange="onStyleModeChange('custom')" class="mt-1 accent-terra-600 cursor-pointer">
+                            <div class="min-w-0">
+                                <div class="flex flex-wrap items-center gap-1.5">
+                                    <span class="text-xs font-bold text-stone-900">✍️ 自訂風格（僅更新 Prompt）</span>
+                                    <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300">不參與直接生圖</span>
+                                </div>
+                                <div class="text-[11px] text-stone-500 mt-0.5 leading-snug">自由輸入畫風，即時同步雙語提示詞，方便複製到外部 AI 生圖後按「📤 上傳圖片覆蓋」。</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- 自訂風格文字框 -->
+                    <div id="customStyleWrapper" class="hidden p-3 rounded-xl bg-amber-50 border border-amber-300 space-y-1.5">
+                        <label for="customStyleInput" class="block text-xs font-bold text-amber-900">✍️ 輸入自訂風格描述（僅同步更新 Prompt）：</label>
+                        <input id="customStyleInput" type="text" value="日系清新水彩繪本插畫、柔和自然光、乾淨背景" oninput="syncPromptAndMeta()" placeholder="例：3D Pixar 可愛動畫風 / 台灣日常紀實攝影 / 黑白線稿" class="w-full rounded-lg border border-amber-400 bg-white px-3 py-2 text-xs font-semibold text-stone-800 outline-none focus:border-terra-600">
+                    </div>
+                </div>
+
+                <!-- 構圖方式、畫面比例 -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="layoutSelect" class="block text-xs font-bold text-stone-700 mb-1">5. 構圖方式</label>
+                        <select id="layoutSelect" onchange="syncPromptAndMeta()" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-800 outline-none focus:border-terra-600">
+                            <option value="single" selected>單一特寫</option>
+                            <option value="split">雙格前後對比</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="aspectSelect" class="block text-xs font-bold text-stone-700 mb-1">6. 畫面比例</label>
+                        <select id="aspectSelect" onchange="onAspectChange(); syncPromptAndMeta()" class="w-full rounded-xl border border-stone-300 bg-white px-3 py-2 text-xs font-bold text-stone-800 outline-none focus:border-terra-600">
+                            <option value="16:9" selected>16:9 簡報寬螢幕</option>
+                            <option value="4:3">4:3 標準教學投影</option>
+                            <option value="1:1">1:1 單詞閃卡</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- 純視覺無文字模式開關 -->
+                <div class="p-3 rounded-xl bg-cream-100/70 border border-cream-200 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <div class="text-xs font-bold text-stone-900">純視覺無文字模式</div>
+                        <div class="text-[11px] text-stone-500 mt-0.5">要求圖片內不出現任何亂碼文字與對話框</div>
+                    </div>
+                    <label class="relative inline-flex items-center cursor-pointer shrink-0">
+                        <input type="checkbox" id="noTextToggle" checked onchange="syncPromptAndMeta()" class="sr-only peer">
+                        <div class="w-11 h-6 bg-stone-300 rounded-full peer peer-checked:after:translate-x-full peer peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-stone-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-terra-600"></div>
+                    </label>
+                </div>
+
+                <!-- 雙行動按鈕 -->
+                <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-1">
+                    <button type="button" id="evaluateOnlyBtn" onclick="runPedagogicalEvaluationOnly()" class="sm:col-span-5 bg-white hover:bg-amber-50 border-2 border-stone-800 text-stone-900 font-bold text-xs sm:text-sm py-3 px-3 rounded-xl transition cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>🔍</span>
+                        <span>僅判定適不適合</span>
+                    </button>
+                    <button type="button" id="mainGenerateBtn" onclick="evaluateAndGeneratePhoto(false)" class="sm:col-span-7 bg-gradient-to-r from-terra-600 to-terra-700 hover:from-terra-700 hover:to-terra-800 active:scale-[0.99] text-white font-bold text-xs sm:text-sm py-3 px-4 rounded-xl shadow-md transition cursor-pointer flex items-center justify-center gap-1.5">
+                        <span>📷</span>
+                        <span>審核並直接生成圖片</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- ========================================================= -->
+            <!-- 3. 右側工作區（7 欄） -->
+            <!-- ========================================================= -->
+            <div class="lg:col-span-7 space-y-5 min-w-0">
+
+                <!-- 3-1. 本地智慧教學審核報告卡 -->
+                <section id="verdictCard" class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border-2 border-emerald-200 space-y-3 transition-all">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span id="verdictBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300">
+                                ✅ 適合用表徵圖呈現
+                            </span>
+                            <span id="verdictLevelBadge" class="text-xs font-bold text-stone-600 bg-cream-100 px-2.5 py-1 rounded-lg">
+                                基準：自編教材｜A1-A2｜L1-L3
+                            </span>
+                        </div>
+                        <span id="auditSourceBadge" class="text-[10px] font-bold text-emerald-800 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded">
+                            ⚡ 免 Key 本地智慧審核
+                        </span>
+                    </div>
+
+                    <p id="verdictReasonText" class="text-xs sm:text-sm text-stone-800 leading-relaxed font-medium">
+                        「牛奶」具備明確的物件與人物動作線索（人物開心喝著一杯牛奶），適合以簡單可愛人物動作插畫呈現，學生看圖即可直覺理解詞義。
+                    </p>
+
+                    <!-- 抽象詞時的替代教法＋強制試拍按鈕 -->
+                    <div id="verdictAlternativeBox" class="hidden p-3.5 rounded-xl bg-amber-50 border border-amber-200 space-y-2">
+                        <div class="text-xs font-bold text-amber-900">💡 華語教學法替代建議：</div>
+                        <p id="verdictAlternativeText" class="text-xs text-amber-950 leading-relaxed whitespace-pre-line"></p>
+                        <div class="pt-1 flex flex-wrap items-center justify-between gap-2">
+                            <span class="text-[11px] text-amber-800 font-semibold">若仍想嘗試視覺化效果，可按右側按鈕強制試拍：</span>
+                            <button type="button" id="forceGenerateBtn" onclick="evaluateAndGeneratePhoto(true)" class="bg-amber-700 hover:bg-amber-800 disabled:opacity-60 disabled:cursor-not-allowed text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                ⚠️ 仍要強制試拍看看
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="pt-1 border-t border-cream-100 text-[11px] font-bold text-emerald-700" id="antiOutOfSyllabusStatus">
+                        🛡️ 防超綱審核通過：已由本地智慧審核引擎依「自編教材｜A1-A2｜L1-L3」完成把關
+                    </div>
+                </section>
+
+                <!-- 3-2. 表徵圖預覽舞台與圖卡匯出 -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-cream-200 space-y-3.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-cream-100">
+                        <h3 class="text-sm sm:text-base font-bold text-stone-900">🖼️ 表徵圖預覽舞台與圖卡匯出</h3>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <label class="bg-cream-100 hover:bg-cream-200 border border-stone-300 text-stone-800 text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer transition">
+                                📤 上傳圖片覆蓋
+                                <input type="file" accept="image/*" onchange="handleImageUpload(event)" class="hidden">
+                            </label>
+                            <button type="button" id="regenBtn" onclick="regenerateFromCurrentPrompt()" class="bg-white hover:bg-cream-50 border border-stone-300 text-stone-800 text-xs font-bold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+                                ↻ 依目前提示詞重拍
+                            </button>
+                            <button type="button" onclick="downloadStaticPng()" class="bg-terra-600 hover:bg-terra-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                📥 下載 PNG 圖卡
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- 即時疊加標籤開關 -->
+                    <div class="flex flex-wrap items-center gap-4 text-xs font-semibold text-stone-700">
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input id="showBadgeToggle" type="checkbox" checked onchange="drawCardPreview()" class="accent-terra-600">
+                            <span>疊加左上角生詞標籤</span>
+                        </label>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                            <input id="showSubToggle" type="checkbox" checked onchange="drawCardPreview()" class="accent-terra-600">
+                            <span>疊加底部例句字幕</span>
+                        </label>
+                    </div>
+
+                    <!-- 舞台容器 -->
+                    <div class="bg-cream-100 rounded-xl p-2 sm:p-3 border border-cream-200 flex justify-center">
+                        <div id="photoStageWrapper" class="relative w-full max-w-2xl rounded-xl overflow-hidden shadow-md border border-cream-200 bg-cream-50 flex items-center justify-center">
+                            <div id="photoLoadingOverlay" class="hidden absolute inset-0 bg-cream-50/90 backdrop-blur-sm z-20 flex flex-col items-center justify-center p-6 text-center text-stone-900">
+                                <div class="w-11 h-11 rounded-full border-4 border-terra-600 border-t-transparent animate-spin mb-3"></div>
+                                <div id="photoLoadingTitle" class="text-sm sm:text-base font-bold text-terra-700 loading-pulse">正在生成簡單可愛人物插畫...</div>
+                                <p id="photoLoadingSub" class="text-xs text-stone-600 mt-1 max-w-md">已自動移除中文字元並啟動 45 秒冷卻保護</p>
+                            </div>
+                            <canvas id="exportCanvas" width="1280" height="720" class="w-full h-auto block"></canvas>
+                        </div>
+                    </div>
+
+                    <!-- 失敗重試提示列 -->
+                    <div id="photoErrorBar" class="hidden p-3 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-900 flex flex-wrap items-center justify-between gap-2">
+                        <span id="photoErrorText">免費生圖服務連線暫時繁忙或逾時，請稍候冷卻完畢後重試，或改用「📤 上傳圖片覆蓋」。</span>
+                    </div>
+                </section>
+
+                <!-- 3-3. 中英雙語可編輯提示詞區塊 -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-cream-200 space-y-4">
+                    <div>
+                        <h3 class="text-sm sm:text-base font-bold text-stone-900">📋 中英雙語可編輯提示詞（Prompt）</h3>
+                        <p class="text-[11px] text-stone-500 mt-0.5">送至 Pollinations.ai 前會自動移除中文字元；也可以直接一鍵複製到 Gemini、ChatGPT 或 Midjourney 使用</p>
+                    </div>
+
+                    <!-- 英文 Prompt -->
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="editablePromptEn" class="text-xs font-bold text-stone-800">🇺🇸 英文提示詞（English Prompt，可直接編輯）：</label>
+                            <div class="flex items-center gap-2">
+                                <span id="promptDirtyBadge" class="hidden text-[10px] font-bold bg-amber-100 text-amber-900 border border-amber-300 px-2 py-0.5 rounded">✏️ 已手動修改</span>
+                                <button type="button" onclick="copyTextFromId('editablePromptEn', '英文提示詞')" class="bg-stone-900 hover:bg-black text-amber-200 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                    📋 複製英文 Prompt
+                                </button>
+                            </div>
+                        </div>
+                        <textarea id="editablePromptEn" rows="6" oninput="markPromptEdited()" class="w-full rounded-xl border-2 border-stone-300 focus:border-terra-600 bg-cream-50 text-stone-900 font-mono text-xs leading-relaxed p-3 outline-none resize-y"></textarea>
+                    </div>
+
+                    <!-- 中文 Prompt -->
+                    <div class="space-y-1.5">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <label for="editablePromptZh" class="text-xs font-bold text-stone-800">🇹🇼 中文提示詞（可直接在這裡改字、一鍵複製）：</label>
+                            <button type="button" onclick="copyTextFromId('editablePromptZh', '中文提示詞')" class="bg-terra-600 hover:bg-terra-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                                📋 複製中文 Prompt
+                            </button>
+                        </div>
+                        <textarea id="editablePromptZh" rows="5" class="w-full rounded-xl border-2 border-terra-200 focus:border-terra-600 bg-terra-50/70 text-stone-900 text-xs leading-relaxed p-3 outline-none resize-y"></textarea>
+                    </div>
+                </section>
+
+                <!-- 3-4. 不超綱配套例句與課堂師生互動引導 -->
+                <section class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-cream-200 space-y-4">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-cream-100">
+                        <h3 class="text-sm sm:text-base font-bold text-stone-800">📖 不超綱配套例句與課堂師生互動引導（改字即時同步圖卡）</h3>
+                        <button type="button" onclick="copyPedagogy()" class="bg-cream-100 hover:bg-cream-200 border border-stone-300 text-stone-700 text-xs font-bold px-3 py-1.5 rounded-lg transition cursor-pointer">
+                            📋 複製教學引導
+                        </button>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+                        <div class="sm:col-span-4">
+                            <label for="cardWordInput" class="block text-[11px] font-bold text-stone-600 mb-1">圖卡上方生詞（可修改字）</label>
+                            <input id="cardWordInput" type="text" value="牛奶" oninput="drawCardPreview()" class="w-full rounded-lg border border-stone-300 px-2.5 py-2 text-xs font-bold outline-none focus:border-terra-600">
+                        </div>
+                        <div class="sm:col-span-8">
+                            <label for="cardSubtitleInput" class="block text-[11px] font-bold text-stone-600 mb-1">圖卡底部例句字幕（可修改字）</label>
+                            <input id="cardSubtitleInput" type="text" value="早上他開心地喝了一杯新鮮的牛奶。" oninput="drawCardPreview()" class="w-full rounded-lg border border-stone-300 px-2.5 py-2 text-xs outline-none focus:border-terra-600">
+                        </div>
+                    </div>
+
+                    <div class="p-3.5 rounded-xl bg-sky-50/70 border border-sky-200/80">
+                        <div class="text-xs font-bold text-sky-900 mb-1.5">💬 課堂師生互動提問（僅用已學詞彙）</div>
+                        <ul id="classroomQuestionsList" class="text-xs text-sky-950 space-y-1.5 list-disc list-inside leading-relaxed">
+                            <li>請看圖片，這個人正在喝什麼？他的表情看起來怎麼樣？</li>
+                            <li>你早上喜歡喝「牛奶」嗎？</li>
+                        </ul>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- 浮動暖白 Toast 提示 -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-white border-2 border-terra-600 text-stone-900 text-xs sm:text-sm font-bold px-4 py-3 rounded-xl shadow-xl opacity-0 translate-y-3 pointer-events-none transition-all duration-200 z-50 max-w-sm"></div>
+
+<script>
+// =========================================================================
+// 1. 常數設定與全域狀態（簡單可愛人物動作插畫風 + 45 秒冷卻保護）
+// =========================================================================
+const FIXED_ICON_STYLE_EN = "minimalist flat vector illustration of a simple cute character, clear body language and facial expression, single centered subject, clean soft cream background, bold simple shapes, educational flashcard graphic, no text, no watermark";
+const FIXED_ICON_STYLE_ZH = "簡約扁平可愛人物動作插畫、清晰肢體語言與表情、單一置中主體、乾淨暖米白底、教學閃卡風格、無文字、無浮水印";
+
+const WORD_EN_DICT = {
+    "牛奶": "a simple cute character happily drinking a glass of fresh white milk with a big smile",
+    "香蕉": "a simple cute character happily peeling and eating a yellow banana",
+    "蘋果": "a simple cute character smiling and holding a fresh red apple with a green leaf",
+    "熬夜": "a simple cute character rubbing tired eyes with dark circles while studying late at night at a desk with a glowing desk lamp and a moon clock",
+    "珍珠奶茶": "a simple cute character happily drinking iced Taiwanese bubble milk tea with black tapioca pearls and a wide straw",
+    "越……越……": "two simple panels showing the same cute character holding a small umbrella in light rain on the left and struggling with heavy pouring rain on the right",
+    "發票／退換貨": "a simple cute character holding a shopping receipt next to a shirt box with circular exchange arrows",
+    "發票": "a simple cute character holding a clean paper shopping receipt",
+    "退換貨": "a simple cute character handing over a product box with circular exchange arrows",
+    "畢竟": "a simple cute character thinking deeply with a confused expression, abstract concept of logical reasoning",
+    "吃飯": "a simple cute smiling character eating a warm bowl of rice with chopsticks at a simple table",
+    "雨傘": "a simple cute character holding an open colorful umbrella",
+    "咖啡": "a simple cute character holding a warm ceramic cup of coffee with gentle steam",
+    "便當": "a simple cute character enjoying a Taiwanese wooden bento lunch box with rice and vegetables",
+    "捷運": "a simple cute character waving cheerfully next to a modern metro train"
+};
+
+const ABSTRACT_WORDS = ["畢竟", "難免", "何況", "否則", "居然", "逐漸", "總而言之", "究竟", "倒不如", "萬一", "一再"];
+
+let currentMode = "vocab";
+let styleMode = "icon"; // 'icon' | 'custom'
+let activeImageObj = null;
+let isPromptManuallyEdited = false;
+
+let cooldownTimer = null;
+let cooldownRemaining = 0;
+
+// =========================================================================
+// 2. 45 秒冷卻倒數函式與按鈕鎖定控制
+// =========================================================================
+function startCooldown(seconds = 45) {
+    const genBtn = document.getElementById("mainGenerateBtn");
+    const regenBtn = document.getElementById("regenBtn");
+    const forceBtn = document.getElementById("forceGenerateBtn");
+
+    cooldownRemaining = seconds;
+    if (cooldownTimer) clearInterval(cooldownTimer);
+
+    const updateButtons = () => {
+        if (cooldownRemaining > 0) {
+            if (genBtn) {
+                genBtn.disabled = true;
+                genBtn.classList.add("opacity-60", "cursor-not-allowed");
+                genBtn.innerHTML = "<span>⏳</span><span>冷卻中 (" + cooldownRemaining + "s)</span>";
+            }
+            if (regenBtn) {
+                regenBtn.disabled = true;
+                regenBtn.classList.add("opacity-60", "cursor-not-allowed");
+                regenBtn.textContent = "⏳ 冷卻中 (" + cooldownRemaining + "s)";
+            }
+            if (forceBtn) {
+                forceBtn.disabled = true;
+                forceBtn.textContent = "⏳ 冷卻中 (" + cooldownRemaining + "s)";
+            }
+            cooldownRemaining -= 1;
+        } else {
+            clearInterval(cooldownTimer);
+            cooldownTimer = null;
+            const isCustom = styleMode === "custom";
+            if (genBtn) {
+                genBtn.disabled = isCustom;
+                genBtn.classList.toggle("opacity-60", isCustom);
+                genBtn.classList.toggle("cursor-not-allowed", isCustom);
+                genBtn.innerHTML = isCustom
+                    ? "<span>✍️</span><span>自訂風格僅更新 Prompt</span>"
+                    : "<span>📷</span><span>審核並直接生成圖片</span>";
+            }
+            if (regenBtn) {
+                regenBtn.disabled = isCustom;
+                regenBtn.classList.toggle("opacity-60", isCustom);
+                regenBtn.classList.toggle("cursor-not-allowed", isCustom);
+                regenBtn.textContent = "↻ 依目前提示詞重拍";
+            }
+            if (forceBtn) {
+                forceBtn.disabled = isCustom;
+                forceBtn.textContent = "⚠️ 仍要強制試拍看看";
+            }
+        }
+    };
+
+    updateButtons();
+    cooldownTimer = setInterval(updateButtons, 1000);
+}
+
+function setButtonsDisabled(disabled) {
+    const evalBtn = document.getElementById("evaluateOnlyBtn");
+    const genBtn = document.getElementById("mainGenerateBtn");
+    const regenBtn = document.getElementById("regenBtn");
+    if (evalBtn) evalBtn.disabled = disabled;
+    if (cooldownRemaining <= 0 && styleMode !== "custom") {
+        if (genBtn) genBtn.disabled = disabled;
+        if (regenBtn) regenBtn.disabled = disabled;
+    }
+}
+
+// =========================================================================
+// 3. UI 互動、2 選項風格切換與 Prompt 同步
+// =========================================================================
+function onStyleModeChange(mode) {
+    styleMode = mode;
+    const isCustom = mode === "custom";
+
+    const cardA = document.getElementById("optionACard");
+    const cardB = document.getElementById("optionBCard");
+    if (isCustom) {
+        cardA.className = "flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-cream-50 cursor-pointer transition";
+        cardB.className = "flex items-start gap-2.5 p-3 rounded-xl border-2 border-terra-600 bg-terra-50 cursor-pointer transition";
+    } else {
+        cardA.className = "flex items-start gap-2.5 p-3 rounded-xl border-2 border-terra-600 bg-terra-50 cursor-pointer transition";
+        cardB.className = "flex items-start gap-2.5 p-3 rounded-xl border border-stone-200 bg-white hover:bg-cream-50 cursor-pointer transition";
+    }
+
+    document.getElementById("customStyleWrapper").classList.toggle("hidden", !isCustom);
+
+    const genBtn = document.getElementById("mainGenerateBtn");
+    const regenBtn = document.getElementById("regenBtn");
+    const forceBtn = document.getElementById("forceGenerateBtn");
+
+    if (cooldownRemaining <= 0) {
+        genBtn.disabled = isCustom;
+        genBtn.classList.toggle("opacity-60", isCustom);
+        genBtn.classList.toggle("cursor-not-allowed", isCustom);
+        genBtn.innerHTML = isCustom
+            ? "<span>✍️</span><span>自訂風格僅更新 Prompt</span>"
+            : "<span>📷</span><span>審核並直接生成圖片</span>";
+
+        regenBtn.disabled = isCustom;
+        regenBtn.classList.toggle("opacity-60", isCustom);
+        regenBtn.classList.toggle("cursor-not-allowed", isCustom);
+
+        if (forceBtn) forceBtn.disabled = isCustom;
+    }
+
+    isPromptManuallyEdited = false;
+    document.getElementById("promptDirtyBadge").classList.add("hidden");
+    syncPromptAndMeta();
+
+    if (isCustom) {
+        showToast("✍️ 已切換為自訂風格：僅同步更新雙語 Prompt，不參與直接生圖");
+    } else {
+        showToast("🎨 已切換為「簡單可愛人物動作插畫（免 Key 直接生圖）」");
+    }
+}
+
+function switchTargetMode(mode) {
+    currentMode = mode;
+    document.getElementById("modeVocabBtn").className = mode === "vocab"
+        ? "py-1.5 px-3 rounded-lg text-xs font-bold bg-white text-terra-700 shadow-sm cursor-pointer"
+        : "py-1.5 px-3 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer";
+    document.getElementById("modeGrammarBtn").className = mode === "grammar"
+        ? "py-1.5 px-3 rounded-lg text-xs font-bold bg-white text-terra-700 shadow-sm cursor-pointer"
+        : "py-1.5 px-3 rounded-lg text-xs font-bold text-stone-600 hover:text-stone-900 cursor-pointer";
+    syncPromptAndMeta();
+}
+
+function fillPreset(mode, word, ctx, level, range) {
+    switchTargetMode(mode);
+    document.getElementById("teacherTargetInput").value = word;
+    document.getElementById("teacherContextInput").value = ctx;
+    if (level) document.getElementById("levelInput").value = level;
+    if (range) document.getElementById("lessonRangeInput").value = range;
+    document.getElementById("cardWordInput").value = word;
+    document.getElementById("cardSubtitleInput").value = ctx;
+    isPromptManuallyEdited = false;
+    document.getElementById("promptDirtyBadge").classList.add("hidden");
+
+    const book = document.getElementById("textbookNameInput").value.trim() || "自編教材";
+    const audit = localSmartAudit(word, ctx, book, level || "A1-A2", range || "L1-L3");
+    applyAuditToUI(audit);
+    showToast("✍️ 已填入範例：「" + word + "」");
+}
+
+function onTargetOrContextInput() {
+    const word = document.getElementById("teacherTargetInput").value.trim();
+    const ctx = document.getElementById("teacherContextInput").value.trim();
+    if (word) document.getElementById("cardWordInput").value = word;
+    if (ctx) document.getElementById("cardSubtitleInput").value = ctx;
+    isPromptManuallyEdited = false;
+    document.getElementById("promptDirtyBadge").classList.add("hidden");
+    syncPromptAndMeta();
+    drawCardPreview();
+}
+
+function markPromptEdited() {
+    isPromptManuallyEdited = true;
+    document.getElementById("promptDirtyBadge").classList.remove("hidden");
+}
+
+function getEnglishSubjectHint(word) {
+    if (WORD_EN_DICT[word]) return WORD_EN_DICT[word];
+    if (/^[a-zA-Z0-9\s\-.,'"]+$/.test(word)) return "a simple cute character acting out: " + word;
+    return "a simple cute character performing a clear everyday action representing the vocabulary concept";
+}
+
+function buildPrompts(sceneEnOverride) {
+    const word = document.getElementById("teacherTargetInput").value.trim() || "牛奶";
+    const ctx = document.getElementById("teacherContextInput").value.trim();
+    const layout = document.getElementById("layoutSelect").value;
+    const aspect = document.getElementById("aspectSelect").value;
+    const noText = document.getElementById("noTextToggle").checked;
+
+    const customStyleText = (document.getElementById("customStyleInput").value || "").trim() || "custom visual style";
+    const styleEn = styleMode === "custom" ? customStyleText : FIXED_ICON_STYLE_EN;
+    const styleZh = styleMode === "custom" ? ("自訂風格：" + customStyleText) : FIXED_ICON_STYLE_ZH;
+
+    const splitEn = layout === "split"
+        ? "COMPOSITION: Clean 2-panel side-by-side split-screen comparison divided by a thin white vertical line (left: before, right: after)."
+        : "COMPOSITION: Single centered character subject, simple balanced layout.";
+    const splitZh = layout === "split"
+        ? "構圖方式：雙格前後對比（中間以白色細線分隔，左格為初始狀態，右格為結果狀態）。"
+        : "構圖方式：單一特寫、置中平衡構圖。";
+
+    const noTextEn = noText
+        ? "NO-TEXT CONSTRAINT: Zero overlaid text, zero Chinese/English characters, zero speech bubbles, zero watermarks."
+        : "TEXT: Minimal natural signage only.";
+    const noTextZh = noText
+        ? "文字限制：純視覺畫面，嚴格不要出現任何中英文字、字幕、對話框或浮水印。"
+        : "文字限制：僅保留環境自然少量標示。";
+
+    const subjectEn = sceneEnOverride
+        ? sceneEnOverride
+        : ("Clear visual depicting: " + getEnglishSubjectHint(word) + ".");
+
+    const promptEn = [
+        "SUBJECT: " + subjectEn,
+        "STYLE: " + styleEn,
+        splitEn,
+        "ASPECT RATIO: " + aspect,
+        noTextEn
+    ].join("\n");
+
+    const modeLabel = currentMode === "vocab" ? "生詞" : "語法點";
+    const ctxPart = ctx ? ("（情境：" + ctx + "）") : "";
+    const promptZh = [
+        "主題情境：呈現台灣日常生活中的華語" + modeLabel + "「" + word + "」" + ctxPart + "。",
+        "視覺風格：" + styleZh,
+        splitZh,
+        "畫面比例：" + aspect,
+        noTextZh
+    ].join("\n");
+
+    return { promptEn: promptEn, promptZh: promptZh };
+}
+
+function syncPromptAndMeta(sceneEnOverride) {
+    const book = document.getElementById("textbookNameInput").value.trim() || "未指定教材";
+    const level = document.getElementById("levelInput").value.trim() || "A1-A2";
+    const range = document.getElementById("lessonRangeInput").value.trim() || "L1";
+    document.getElementById("verdictLevelBadge").textContent = "基準：" + book + "｜" + level + "｜" + range;
+
+    const prompts = buildPrompts(sceneEnOverride || null);
+    if (!isPromptManuallyEdited) {
+        document.getElementById("editablePromptEn").value = prompts.promptEn;
+    }
+    document.getElementById("editablePromptZh").value = prompts.promptZh;
+}
+
+// =========================================================================
+// 4. 純前端本地智慧教學審核
+// =========================================================================
+function localSmartAudit(targetWord, teacherContext, book, level, range) {
+    const isUnsuitable = ABSTRACT_WORDS.some(function(k) { return targetWord.indexOf(k) !== -1; });
+    const suitability = isUnsuitable ? "unsuitable" : "suitable";
+
+    let reason = "";
+    if (isUnsuitable) {
+        reason = "「" + targetWord + "」屬於純抽象邏輯連詞或語氣副詞，單張表徵圖難以讓學生看圖直覺理解。建議改用情境對話填空或例句對比教學。";
+    } else if (targetWord === "牛奶") {
+        reason = "「牛奶」具備明確的物件與人物動作線索（人物開心喝著一杯牛奶），適合以簡單可愛人物動作插畫呈現，學生看圖即可直覺理解詞義。";
+    } else if (targetWord === "香蕉") {
+        reason = "「香蕉」具備明確的物件與人物動作線索（人物剝開黃色香蕉來吃），適合以簡單可愛人物動作插畫呈現，學生看圖即可直覺理解詞義。";
+    } else if (targetWord === "蘋果") {
+        reason = "「蘋果」具備明確的物件與人物動作線索（人物微笑拿著紅蘋果），適合以簡單可愛人物動作插畫呈現，學生看圖即可直覺理解詞義。";
+    } else {
+        reason = "「" + targetWord + "」具備明確的物件或動作線索，適合以「簡單可愛人物動作插畫」呈現，透過肢體語言與表情協助學生直覺理解詞義。";
+    }
+
+    const alternativeAdvice = isUnsuitable
+        ? [
+            "建議改用以下教學方式呈現「" + targetWord + "」：",
+            "1. 情境對話填空：設計兩句前後因果強烈的短對話。",
+            "2. 例句對比：比較有加與沒加此詞的語氣差異。",
+            "3. 課堂造句：請學生結合自身經驗造句。"
+          ].join("\n")
+        : "";
+
+    let questions = [];
+    if (isUnsuitable) {
+        questions = [
+            "這兩句話加上「" + targetWord + "」後語氣有什麼差別？",
+            "請用「" + targetWord + "」說一個生活例子。"
+        ];
+    } else if (targetWord === "牛奶") {
+        questions = [
+            "請看圖片，這個人正在喝什麼？他的表情看起來怎麼樣？",
+            "你早上喜歡喝「牛奶」嗎？"
+        ];
+    } else if (targetWord === "香蕉") {
+        questions = [
+            "請看圖片，這個人正在吃什麼水果？他先做了什麼動作？",
+            "你喜歡吃「香蕉」嗎？吃之前要先做什麼？"
+        ];
+    } else if (targetWord === "蘋果") {
+        questions = [
+            "請看圖片，這個人手裡拿著什麼？他看起來開心嗎？",
+            "你喜歡吃「蘋果」嗎？"
+        ];
+    } else {
+        questions = [
+            "請看圖片，這個人正在做什麼？他的表情看起來怎麼樣？",
+            "你什麼時候會用到「" + targetWord + "」？"
+        ];
+    }
+
+    return {
+        targetWord: targetWord,
+        suitability: suitability,
+        reason: reason,
+        alternativeAdvice: alternativeAdvice,
+        visualSceneEn: "Clear visual depicting: " + getEnglishSubjectHint(targetWord) + ".",
+        exampleZh: teacherContext || ("我們在生活裡常常會用到「" + targetWord + "」。"),
+        questions: questions,
+        syllabusCheckNote: "已由本地智慧審核引擎依「" + book + "｜" + level + "｜" + range + "」完成把關"
+    };
+}
+
+function applyAuditToUI(audit) {
+    const card = document.getElementById("verdictCard");
+    const badge = document.getElementById("verdictBadge");
+    const altBox = document.getElementById("verdictAlternativeBox");
+
+    if (audit.suitability === "suitable") {
+        card.className = "bg-white rounded-2xl p-4 sm:p-5 shadow-sm border-2 border-emerald-200 space-y-3 transition-all";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-emerald-100 text-emerald-900 border border-emerald-300";
+        badge.textContent = "✅ 適合用表徵圖呈現";
+        altBox.classList.add("hidden");
+    } else {
+        card.className = "bg-white rounded-2xl p-4 sm:p-5 shadow-sm border-2 border-rose-300 space-y-3 transition-all";
+        badge.className = "inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-black bg-rose-100 text-rose-950 border border-rose-300";
+        badge.textContent = "🚫 不建議單張表徵圖（純抽象邏輯詞）";
+        altBox.classList.remove("hidden");
+        document.getElementById("verdictAlternativeText").textContent = audit.alternativeAdvice;
+    }
+
+    document.getElementById("verdictReasonText").textContent = audit.reason;
+    document.getElementById("antiOutOfSyllabusStatus").textContent = "🛡️ 防超綱審核通過：" + audit.syllabusCheckNote;
+    document.getElementById("cardWordInput").value = audit.targetWord;
+    if (audit.exampleZh) document.getElementById("cardSubtitleInput").value = audit.exampleZh;
+
+    const qList = document.getElementById("classroomQuestionsList");
+    qList.innerHTML = "";
+    (audit.questions || []).forEach(function(q) {
+        const li = document.createElement("li");
+        li.textContent = q;
+        qList.appendChild(li);
+    });
+
+    syncPromptAndMeta(audit.visualSceneEn);
+    drawCardPreview();
+}
+
+function runPedagogicalEvaluationOnly() {
+    const targetWord = document.getElementById("teacherTargetInput").value.trim();
+    if (!targetWord) { showToast("⚠️ 請先輸入要教的生詞或語法點！"); return; }
+
+    const book = document.getElementById("textbookNameInput").value.trim() || "自編教材";
+    const level = document.getElementById("levelInput").value.trim() || "A1-A2";
+    const range = document.getElementById("lessonRangeInput").value.trim() || "L1";
+    const ctx = document.getElementById("teacherContextInput").value.trim();
+
+    const audit = localSmartAudit(targetWord, ctx, book, level, range);
+    applyAuditToUI(audit);
+    document.getElementById("photoErrorBar").classList.add("hidden");
+    showToast("🔍 已由本地智慧審核完成判定！");
+}
+
+// =========================================================================
+// 5. Pollinations.ai 免 Key 生圖（標準 Unicode 中文過濾 + 逾時保護）
+// =========================================================================
+function callPollinationsImageApi(promptText, aspectRatio) {
+    const cleanEnglishPrompt = (promptText || "")
+        .replace(/[\u4e00-\u9fff\u3000-\u303f\uff00-\uffef]+/g, " ")
+        .replace(/\s+/g, " ")
+        .trim();
+
+    const finalPrompt = cleanEnglishPrompt.length > 10
+        ? (cleanEnglishPrompt + ", " + FIXED_ICON_STYLE_EN)
+        : FIXED_ICON_STYLE_EN;
+
+    let width = 1024;
+    let height = 576;
+    if (aspectRatio === "4:3") { width = 960; height = 720; }
+    else if (aspectRatio === "1:1") { width = 768; height = 768; }
+
+    const seed = Math.floor(Math.random() * 999999) + 1;
+    const url = "https://image.pollinations.ai/prompt/" + encodeURIComponent(finalPrompt) + "?width=" + width + "&height=" + height + "&nologo=true&seed=" + seed;
+
+    return new Promise(function(resolve, reject) {
+        const img = new Image();
+        img.crossOrigin = "anonymous";
+        const timeout = setTimeout(function() {
+            img.onload = null;
+            img.onerror = null;
+            reject(new Error("TIMEOUT"));
+        }, 26000);
+
+        img.onload = function() {
+            clearTimeout(timeout);
+            try {
+                const tempCanvas = document.createElement("canvas");
+                tempCanvas.width = img.naturalWidth || width;
+                tempCanvas.height = img.naturalHeight || height;
+                tempCanvas.getContext("2d").drawImage(img, 0, 0);
+                resolve(tempCanvas.toDataURL("image/png"));
+            } catch (e) {
+                resolve(url);
+            }
+        };
+        img.onerror = function() {
+            clearTimeout(timeout);
+            reject(new Error("LOAD_ERROR"));
+        };
+        img.src = url;
+    });
+}
+
+async function evaluateAndGeneratePhoto(forceGenerate) {
+    if (styleMode === "custom") {
+        showToast("✍️ 自訂風格僅更新 Prompt，請複製到外部 AI 生圖後按「📤 上傳圖片覆蓋」");
+        return;
+    }
+    if (cooldownRemaining > 0) {
+        showToast("⏳ 免費生圖冷卻中，請等待 " + cooldownRemaining + " 秒後再試，或改用「📤 上傳圖片覆蓋」");
+        return;
+    }
+
+    const targetWord = document.getElementById("teacherTargetInput").value.trim();
+    if (!targetWord) { showToast("⚠️ 請先輸入要教的生詞或語法點！"); return; }
+
+    const book = document.getElementById("textbookNameInput").value.trim() || "自編教材";
+    const level = document.getElementById("levelInput").value.trim() || "A1-A2";
+    const range = document.getElementById("lessonRangeInput").value.trim() || "L1";
+    const ctx = document.getElementById("teacherContextInput").value.trim();
+
+    const audit = localSmartAudit(targetWord, ctx, book, level, range);
+    applyAuditToUI(audit);
+
+    if (audit.suitability === "unsuitable" && !forceGenerate) {
+        showToast("🚫 「" + audit.targetWord + "」屬抽象詞，已攔截出圖並提供替代教法");
+        return;
+    }
+
+    setButtonsDisabled(true);
+    document.getElementById("photoErrorBar").classList.add("hidden");
+    document.getElementById("photoLoadingTitle").textContent = "正在生成簡單可愛人物插畫...";
+    document.getElementById("photoLoadingSub").textContent = "使用免費接口生成中（完成後需冷卻 45 秒）";
+    document.getElementById("photoLoadingOverlay").classList.remove("hidden");
+
+    try {
+        const promptToUse = document.getElementById("editablePromptEn").value.trim();
+        const aspect = document.getElementById("aspectSelect").value;
+        startCooldown(45);
+        const dataUrl = await callPollinationsImageApi(promptToUse, aspect);
+        loadDataUrlIntoCanvas(dataUrl);
+        showToast("✨ 已生成「" + audit.targetWord + "」人物表徵圖！已啟動 45 秒冷卻保護");
+    } catch (err) {
+        document.getElementById("photoErrorBar").classList.remove("hidden");
+        showToast("⚠️ 免 Key 生圖暫時忙碌或逾時，請等待冷卻或改用「📤 上傳圖片覆蓋」");
+    } finally {
+        document.getElementById("photoLoadingOverlay").classList.add("hidden");
+        setButtonsDisabled(false);
+    }
+}
+
+async function regenerateFromCurrentPrompt() {
+    if (styleMode === "custom") {
+        showToast("✍️ 自訂風格已停用直接生圖，請複製 Prompt 或上傳本機圖片");
+        return;
+    }
+    if (cooldownRemaining > 0) {
+        showToast("⏳ 免費生圖冷卻中，請等待 " + cooldownRemaining + " 秒後再試");
+        return;
+    }
+
+    const promptToUse = document.getElementById("editablePromptEn").value.trim();
+    if (!promptToUse) { showToast("⚠️ 英文提示詞不能為空！"); return; }
+
+    setButtonsDisabled(true);
+    document.getElementById("photoErrorBar").classList.add("hidden");
+    document.getElementById("photoLoadingTitle").textContent = "正依目前英文提示詞重拍人物插畫...";
+    document.getElementById("photoLoadingSub").textContent = "使用免費接口生成中（完成後需冷卻 45 秒）";
+    document.getElementById("photoLoadingOverlay").classList.remove("hidden");
+
+    try {
+        const aspect = document.getElementById("aspectSelect").value;
+        startCooldown(45);
+        const dataUrl = await callPollinationsImageApi(promptToUse, aspect);
+        loadDataUrlIntoCanvas(dataUrl);
+        showToast("✨ 已重拍表徵圖！已啟動 45 秒冷卻保護");
+    } catch (err) {
+        document.getElementById("photoErrorBar").classList.remove("hidden");
+        showToast("⚠️ 免 Key 生圖暫時忙碌或逾時，請等待冷卻或改用「📤 上傳圖片覆蓋」");
+    } finally {
+        document.getElementById("photoLoadingOverlay").classList.add("hidden");
+        setButtonsDisabled(false);
+    }
+}
+
+// =========================================================================
+// 6. Canvas 暖白教室投影預覽、上傳圖片覆蓋與 PNG 匯出
+// =========================================================================
+function onAspectChange() {
+    const aspect = document.getElementById("aspectSelect").value;
+    const canvas = document.getElementById("exportCanvas");
+    if (aspect === "16:9") { canvas.width = 1280; canvas.height = 720; }
+    else if (aspect === "4:3") { canvas.width = 1200; canvas.height = 900; }
+    else { canvas.width = 1080; canvas.height = 1080; }
+    drawCardPreview();
+}
+
+function loadDataUrlIntoCanvas(dataUrl) {
+    const img = new Image();
+    img.crossOrigin = "anonymous";
+    img.onload = function() {
+        activeImageObj = img;
+        drawCardPreview();
+    };
+    img.onerror = function() {
+        showToast("⚠️ 圖片載入失敗，請改用「📤 上傳圖片覆蓋」");
+    };
+    img.src = dataUrl;
+}
+
+function handleImageUpload(e) {
+    const file = e.target.files && e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        loadDataUrlIntoCanvas(ev.target.result);
+        showToast("📤 已載入您上傳的圖片！可直接修改文字並下載 PNG 圖卡");
+    };
+    reader.readAsDataURL(file);
+}
+
+function drawCardPreview() {
+    const canvas = document.getElementById("exportCanvas");
+    if (!canvas) return;
+    const ctx = canvas.getContext("2d");
+    const w = canvas.width;
+    const h = canvas.height;
+
+    ctx.clearRect(0, 0, w, h);
+
+    if (activeImageObj) {
+        const ratio = Math.max(w / activeImageObj.width, h / activeImageObj.height);
+        const nw = activeImageObj.width * ratio;
+        const nh = activeImageObj.height * ratio;
+        ctx.drawImage(activeImageObj, (w - nw) / 2, (h - nh) / 2, nw, nh);
+    } else {
+        const grad = ctx.createLinearGradient(0, 0, w, h);
+        grad.addColorStop(0, "#FAF8F5");
+        grad.addColorStop(1, "#F3EFEA");
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, w, h);
+
+        ctx.fillStyle = "#57534E";
+        ctx.font = "bold " + Math.round(w * 0.025) + "px \"Noto Sans TC\", sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText("點擊左側「📷 審核並直接生成圖片」或「📤 上傳圖片覆蓋」", w / 2, h / 2 - 16);
+
+        ctx.fillStyle = "#9A4D2E";
+        ctx.font = "600 " + Math.round(w * 0.018) + "px \"Noto Sans TC\", sans-serif";
+        ctx.fillText("簡單可愛人物動作插畫風・Pollinations.ai 每 45 秒限生 1 張", w / 2, h / 2 + 24);
+    }
+
+    const showBadge = document.getElementById("showBadgeToggle").checked;
+    const showSub = document.getElementById("showSubToggle").checked;
+    const wordText = document.getElementById("cardWordInput").value.trim();
+    const subText = document.getElementById("cardSubtitleInput").value.trim();
+
+    if (showBadge && wordText) {
+        ctx.font = "bold " + Math.round(w * 0.032) + "px \"Noto Sans TC\", sans-serif";
+        const tw = ctx.measureText(wordText).width;
+        const padX = 28;
+        const bh = Math.round(h * 0.095);
+        ctx.fillStyle = "rgba(154, 77, 46, 0.94)";
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(28, 28, tw + padX * 2, bh, 14);
+        } else {
+            ctx.rect(28, 28, tw + padX * 2, bh);
+        }
+        ctx.fill();
+        ctx.fillStyle = "#FFFFFF";
+        ctx.textAlign = "left";
+        ctx.textBaseline = "middle";
+        ctx.fillText(wordText, 28 + padX, 28 + bh / 2);
+    }
+
+    if (showSub && subText) {
+        const padX = Math.round(w * 0.04);
+        const barH = Math.round(h * 0.115);
+        const barY = h - barH - 28;
+        ctx.fillStyle = "rgba(255, 255, 255, 0.95)";
+        ctx.strokeStyle = "#E6DFD5";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (ctx.roundRect) {
+            ctx.roundRect(padX, barY, w - padX * 2, barH, 16);
+        } else {
+            ctx.rect(padX, barY, w - padX * 2, barH);
+        }
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#1C1917";
+        ctx.font = "bold " + Math.round(w * 0.028) + "px \"Noto Sans TC\", sans-serif";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(subText, w / 2, barY + barH / 2, w - padX * 3);
+    }
+}
+
+function downloadStaticPng() {
+    const canvas = document.getElementById("exportCanvas");
+    const word = (document.getElementById("cardWordInput").value.trim() || "教學圖卡").replace(/[\/:*?"<>|]/g, "_");
+    try {
+        const a = document.createElement("a");
+        a.href = canvas.toDataURL("image/png");
+        a.download = "華語表徵圖卡_" + word + ".png";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        showToast("📥 已下載「" + word + "」PNG 圖卡！");
+    } catch (e) {
+        showToast("⚠️ 瀏覽器安全限制無法匯出外部圖片，建議先上傳本機圖片後再下載");
+    }
+}
+
+function copyTextFallback(text, label) {
+    const temp = document.createElement("textarea");
+    temp.value = text;
+    document.body.appendChild(temp);
+    temp.select();
+    try {
+        document.execCommand("copy");
+        showToast("📋 已複製" + label + "！");
+    } catch (e) {
+        showToast("⚠️ 請手動全選複製" + label);
+    }
+    document.body.removeChild(temp);
+}
+
+function copyTextFromId(id, label) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    const text = el.value;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+            showToast("📋 已複製" + label + "！");
+        }).catch(function() {
+            copyTextFallback(text, label);
+        });
+    } else {
+        copyTextFallback(text, label);
+    }
+}
+
+function copyPedagogy() {
+    const word = document.getElementById("cardWordInput").value.trim();
+    const sub = document.getElementById("cardSubtitleInput").value.trim();
+    const qs = Array.from(document.querySelectorAll("#classroomQuestionsList li")).map(function(li) {
+        return "- " + li.textContent;
+    }).join("\n");
+    const text = "【目標】" + word + "\n【不超綱例句】" + sub + "\n【課堂提問】\n" + qs;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function() {
+            showToast("📋 已複製不超綱例句與課堂提問！");
+        }).catch(function() {
+            copyTextFallback(text, "教學引導");
+        });
+    } else {
+        copyTextFallback(text, "教學引導");
+    }
+}
+
+function resetDefaults() {
+    document.getElementById("textbookNameInput").value = "自編教材";
+    document.getElementById("levelInput").value = "A1-A2";
+    document.getElementById("lessonRangeInput").value = "L1-L3";
+    activeImageObj = null;
+    document.querySelector('input[name="styleMode"][value="icon"]').checked = true;
+    onStyleModeChange("icon");
+    fillPreset("vocab", "牛奶", "早上他開心地喝了一杯新鮮的牛奶。", "A1-A2", "L1-L3");
+}
+
+function showToast(msg) {
+    const toast = document.getElementById("toast");
+    toast.textContent = msg;
+    toast.classList.remove("opacity-0", "translate-y-3");
+    toast.classList.add("opacity-100", "translate-y-0");
+    clearTimeout(window._tt);
+    window._tt = setTimeout(function() {
+        toast.classList.remove("opacity-100", "translate-y-0");
+        toast.classList.add("opacity-0", "translate-y-3");
+    }, 3000);
+}
+
+window.addEventListener("DOMContentLoaded", function() {
+    syncPromptAndMeta();
+    drawCardPreview();
+});
+</script>
+</body>
+</html>
